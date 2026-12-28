@@ -1,0 +1,34 @@
+FoamFile
+{version 2.0; format ascii; class dictionary; object controlDict;}
+application pimpleFoam;startFrom latestTime;startTime 0;stopAt endTime;endTime 0.2500029875;
+deltaT 4.625e-7;writeControl timeStep;writeInterval 571;purgeWrite 2;writeFormat binary;writePrecision 10;
+timeFormat general;timePrecision 10;runTimeModifiable true;
+adjustTimeStep no;maxCo .7; maxDeltaT 4.625e-7;
+functions {
+ extremes {type fieldMinMax;libs (fieldFunctionObjects);fields (U p);writeControl timeStep;writeInterval 10;}
+
+ total {
+ type forceCoeffs; libs (forces); patches (main flap trim); rho rhoInf;rhoInf 1.225;
+ liftDir (0 1 0); dragDir (1 0 0); pitchAxis (0 0 1); CofR (.125 0 0);
+ magUInf 40; lRef .5; Aref 0.0005; writeControl timeStep;writeInterval 5;
+ }
+
+ lastFlap {
+ type forceCoeffs; libs (forces); patches (trim); rho rhoInf;rhoInf 1.225;
+ liftDir (0 1 0); dragDir (1 0 0); pitchAxis (0 0 1); CofR (.125 0 0);
+ magUInf 40; lRef .5; Aref 0.0005; writeControl timeStep;writeInterval 5;
+ }
+ mainOnly {
+ type forceCoeffs; libs (forces); patches (main); rho rhoInf;rhoInf 1.225;
+ liftDir (0 1 0); dragDir (1 0 0); pitchAxis (0 0 1); CofR (.125 0 0);
+ magUInf 40; lRef .5; Aref 0.0005; writeControl timeStep;writeInterval 5;
+ }
+ flapOnly {
+ type forceCoeffs; libs (forces); patches (flap); rho rhoInf;rhoInf 1.225;
+ liftDir (0 1 0); dragDir (1 0 0); pitchAxis (0 0 1); CofR (.125 0 0);
+ magUInf 40; lRef .5; Aref 0.0005; writeControl timeStep;writeInterval 5;
+ }
+ wallShearStress {type wallShearStress;libs (fieldFunctionObjects);writeControl writeTime;}
+ yPlus {type yPlus;libs (fieldFunctionObjects);writeControl writeTime;}
+ cp {type pressure;libs (fieldFunctionObjects);mode staticCoeff;rho rhoInf;rhoInf 1.225;pInf 0;UInf (40 0 0);writeControl writeTime;}
+}
