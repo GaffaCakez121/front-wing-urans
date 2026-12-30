@@ -48,3 +48,9 @@ I compared a four-process local OpenFOAM run with parallel cloud tests on the sa
 Doubling the cloud process count from 16 to 32 saved eight solver seconds. Once machine startup and shutdown were included, the difference was only six seconds (377 versus 371). The larger job used 3.298 vCPU-hours against 1.676. I chose 16 processes for the follow-up studies to make the trial hours go further.
 
 [Local timing samples](results/local-timing.csv) · [Cloud timings](results/scaling.csv) · [Performance analysis](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=26)
+
+### Reproducibility across machines
+
+I stopped the local baseline at 249.131 ms and compared 15,839 matching samples from 212.504 to 249.130 ms. On the same 237,507-cell mesh, the mean drag coefficient was 0.1391570 locally and 0.1391577 on eight cloud processes. The differences in mean drag, downforce and pitching moment were 0.00052%, 0.00058% and 0.00040% respectively. This checks numerical reproducibility across machines. Experimental accuracy needs a separate test.
+
+[Matched time interval, averages and maximum differences](results/local-cloud.csv)
