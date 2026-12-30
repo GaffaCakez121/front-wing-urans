@@ -1,4 +1,8 @@
-# Three-element front wing in ground effect
+# Front Wing aerofoil study
+
+<!-- navigation -->
+[Interactive case study](https://javidgaffar.com/#frontwing) · [Full portfolio PDF](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf) · [All eight projects](https://github.com/javidgaffar)
+<!-- /navigation -->
 
 [Read the nine-page paper](study.pdf) · [Watch the CFD visualisation](assets/wing-flow.mp4) · [Five-mesh comparison](results/mesh-results.csv) · [Hypercore timings](results/scaling.csv)
 
@@ -30,3 +34,17 @@ Run `python results/check.py` from this directory with Python 3 for the force ba
 - [Mesh spacing](results/spacing.csv), [wall resolution](results/wall-spacing.csv) and [wake profiles](results/wake-probes.csv) support the field analysis.
 - [Original force history](loads.csv) ends at 155.196 ms. The root timestep files use signed lift.
 - The 197,127-cell refinement and reduced-step 150k repeat were still in progress at the report cut-off. This is a numerical sensitivity study. No claim of grid independence, experimental validation or full-car performance is made.
+
+## Follow-up studies
+
+The reduced-timestep and 197,127-cell cases both reached 0.250003 s. I ran a compressible simulation on the same 237,507-cell wing mesh. The mean drag coefficient changed from 0.2292 to 0.2499 between the last two complete chord passages. Mean downforce fell 12.0% over the same interval. OpenFOAM corrected two small negative values of turbulent kinetic energy. I would check the affected cells and compare settled averages before attributing a drag difference to compressibility. [Compressible load windows](results/96797-windows.csv)
+
+For a separate two-element wing, I compared the wake with measurements by Zhang and Zerihan. At 30 m/s, the simulation covered 5.48 chord passages. At the published wake location, the mean velocity ratio shifted from 0.495 to 0.366 between passages four and five. The experimental minimum was 0.41. The run reached its time limit before the sixth passage finished. The changing wake position makes it too early to claim agreement. [Reference loads](results/96793-windows.csv) · [Wake profiles](results/96793-wake.csv) · [Comparison on page 25](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=25)
+
+## Local computing and high-performance computing
+
+I compared a four-process local OpenFOAM run with parallel cloud tests on the same 237,507-cell wing. Locally, 533 steps took 372 seconds around the same point in the flow history. That works out to about 363 seconds for 520 steps. On 16 cloud processes the solver took 24 seconds, roughly 15 times faster. The local interval includes production overhead, so this is an indicative comparison.
+
+Doubling the cloud process count from 16 to 32 saved eight solver seconds. Once machine startup and shutdown were included, the difference was only six seconds (377 versus 371). The larger job used 3.298 vCPU-hours against 1.676. I chose 16 processes for the follow-up studies to make the trial hours go further.
+
+[Local timing samples](results/local-timing.csv) · [Cloud timings](results/scaling.csv) · [Performance analysis](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=26)
