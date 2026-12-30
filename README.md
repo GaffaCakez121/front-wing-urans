@@ -4,7 +4,7 @@
 [Interactive case study](https://javidgaffar.com/#frontwing) · [Full portfolio PDF](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf) · [All eight projects](https://github.com/javidgaffar)
 <!-- /navigation -->
 
-[Read the nine-page paper](study.pdf) · [Watch the CFD visualisation](assets/wing-flow.mp4) · [Five-mesh comparison](results/mesh-results.csv) · [Hypercore timings](results/scaling.csv)
+[Portfolio pages 2–13](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=2) · [Read the nine-page paper](study.pdf) · [Watch the CFD visualisation](assets/wing-flow.mp4) · [Five-mesh comparison](results/mesh-results.csv) · [Hypercore timings](results/scaling.csv)
 
 [![Mean speed field and recorded drag history](assets/cover.jpg)](assets/wing-flow.mp4)
 
@@ -39,7 +39,7 @@ Run `python results/check.py` from this directory with Python 3 for the force ba
 
 The reduced-timestep and 197,127-cell cases both reached 0.250003 s. I ran a compressible simulation on the same 237,507-cell wing mesh. The mean drag coefficient changed from 0.2292 to 0.2499 between the last two complete chord passages. Mean downforce fell 12.0% over the same interval. OpenFOAM corrected two small negative values of turbulent kinetic energy. I would check the affected cells and compare settled averages before attributing a drag difference to compressibility. [Compressible load windows](results/96797-windows.csv)
 
-For a separate two-element wing, I compared the wake with measurements by Zhang and Zerihan. At 30 m/s, the simulation covered 5.48 chord passages. At the published wake location, the mean velocity ratio shifted from 0.495 to 0.366 between passages four and five. The experimental minimum was 0.41. The run reached its time limit before the sixth passage finished. The changing wake position makes it too early to claim agreement. [Reference loads](results/96793-windows.csv) · [Wake profiles](results/96793-wake.csv) · [Comparison on page 25](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=25)
+For a separate two-element wing, I compared the wake with measurements by Zhang and Zerihan. At 30 m/s, the simulation covered 5.48 chord passages. At the published wake location, the mean velocity ratio shifted from 0.495 to 0.366 between passages four and five. The experimental minimum was 0.41. The run reached its time limit before the sixth passage finished. The changing wake position makes it too early to claim agreement. [Reference loads](results/96793-windows.csv) · [Wake profiles](results/96793-wake.csv) · [Comparison on page 11](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=11)
 
 ## Local computing and high-performance computing
 
@@ -47,7 +47,7 @@ I compared a four-process local OpenFOAM run with parallel cloud tests on the sa
 
 Doubling the cloud process count from 16 to 32 saved eight solver seconds. Once machine startup and shutdown were included, the difference was only six seconds (377 versus 371). The larger job used 3.298 vCPU-hours against 1.676. I chose 16 processes for the follow-up studies to make the trial hours go further.
 
-[Local timing samples](results/local-timing.csv) · [Cloud timings](results/scaling.csv) · [Performance analysis](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=26)
+[Local timing samples](results/local-timing.csv) · [Cloud timings](results/scaling.csv) · [Performance analysis](https://javidgaffar.com/Javid-Gaffar-Engineering-Portfolio.pdf#page=13)
 
 ### Reproducibility across machines
 
